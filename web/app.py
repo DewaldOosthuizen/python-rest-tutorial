@@ -124,7 +124,8 @@ def verify_user(username, password):
     user = users.find_one({"Username": username})
     if user is None:
         return False
-
+    if not isinstance(user.get("Password"), bytes):
+        return False
     return bcrypt.checkpw(password.encode("utf8"), user["Password"])
 
 
