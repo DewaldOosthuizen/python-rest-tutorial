@@ -3,7 +3,8 @@
 ## Overview
 
 - Base URL: `http://localhost:5000`
-- All request bodies are JSON; all responses are JSON with an HTTP status code.
+- All request bodies are JSON; all responses include an HTTP status code. Responses are JSON unless explicitly documented otherwise.
+- The `GET /hello` health-check endpoint returns plain text (`Hello World!`).
 - Every response body carries a numeric `status` field mirroring the HTTP status.
 - Protected endpoints require an `Authorization: Bearer <token>` header.
 
